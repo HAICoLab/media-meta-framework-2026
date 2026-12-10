@@ -2,7 +2,7 @@
 
 레코드 하나는 분할이 정해지는 최소 콘텐츠 단위(영화, 클립, 대화, 지문, 녹음 파일)다.
 본문은 순서가 있는 segments, 과제별 정답은 annotations에 둔다.
-필드 요약은 README.md에, 필드 전체와 데이터셋별 대응표는 결과물 문서 common_schema.md에 있다.
+필드 설명과 데이터셋별 대응은 docs/common_schema.md에 있다.
 """
 import hashlib
 import json

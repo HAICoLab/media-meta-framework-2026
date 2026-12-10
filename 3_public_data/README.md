@@ -41,7 +41,19 @@ data/output/
 └── en/common/<dataset_id>/           train·validation·test.jsonl, dataset.json, report.json
 ```
 
-이 폴더에는 코드와 실행 스크립트만 있습니다. 원본 데이터와 변환 결과는 저장소에 넣지 않으며, 필드 전체와 데이터셋별 대응표, 라이선스 조사 같은 상세 문서는 용역 결과물과 함께 따로 관리합니다.
+이 폴더에는 코드, 실행 스크립트, 문서가 있습니다. 원본 데이터와 변환 결과는 저장소에 넣지 않습니다.
+
+## 문서
+
+위에서 아래로 읽으면 됩니다.
+
+| 순서 | 문서 | 내용 |
+|---|---|---|
+| 1 | 이 문서 | 무엇을 어떻게 나눴는지, 실행 방법, 결과 |
+| 2 | [`docs/schema_overview.md`](docs/schema_overview.md) | 형식의 계층: 전체 목록 → 데이터셋 카드 → 레코드 → 본문·정답 |
+| 3 | [`docs/common_schema.md`](docs/common_schema.md) | 공통 형식의 필드 전체, 정제 규칙, 데이터셋별 대응표 |
+| 3 | [`docs/native_aihub_video_context.md`](docs/native_aihub_video_context.md) | 별도 형식의 필드와, 공통 형식으로 옮기지 않는 이유 |
+| 참고 | [`docs/dataset_survey.md`](docs/dataset_survey.md) | 출처, 이용 조건, 원본 실측 결과, 받는 방법 |
 
 ## 형식의 계층
 
@@ -59,7 +71,7 @@ data/output/
    └─ 별도 형식     <분할>.objects.jsonl, <분할>.clips.jsonl, categories.json
 ```
 
-1·2층은 일곱 데이터셋이 모두 같고, 3층부터 형식에 따라 갈립니다. 필드의 정의와 검증 규칙은 `common_schema.py`에 있습니다. 이 스키마는 ETRI 정규화 스키마를 받기 전의 제안안(v0.2)입니다.
+1·2층은 일곱 데이터셋이 모두 같고, 3층부터 형식에 따라 갈립니다. 층별 설명은 `docs/schema_overview.md`에, 필드의 정의와 검증 규칙은 `common_schema.py`에 있습니다. 이 스키마는 ETRI 정규화 스키마를 받기 전의 제안안(v0.2)입니다.
 
 ## 실행
 
@@ -133,12 +145,13 @@ AI Hub는 원본에 평가(test) 분할이 없습니다. 데이터셋별 자세�
 ├── native/                 별도 형식용. 데이터셋별 정리와 검증
 │   └── aihub_video_context.py
 ├── tests/
+├── docs/
 └── data/                   저장소에 넣지 않음 (raw: 원본, output: 결과)
 ```
 
 ## 데이터셋 추가
 
 1. 글이 있으면 공통 형식입니다. `adapters/`에 `DATASET`(출처·라이선스·언어), `FILES`(분할과 원본 파일. 평가 분할을 먼저 둠), `read(raw_dir, note)`를 가진 모듈을 추가합니다.
-2. 글이 없거나 공통 필드에 담을 수 없으면 별도 형식입니다. `native/`에 `DATASET`, `convert(raw_dir, output_dir)`, `verify(output_dir)`를 가진 모듈을 추가하고, 구조와 이유를 설명문으로 남깁니다.
+2. 글이 없거나 공통 필드에 담을 수 없으면 별도 형식입니다. `native/`에 `DATASET`, `convert(raw_dir, output_dir)`, `verify(output_dir)`를 가진 모듈을 추가하고 `docs/`에 설명문을 씁니다.
 3. `datasets.py`의 `ENTRIES`에 등록합니다. 언어는 `DATASET['language']`를 따라 폴더가 정해집니다.
-4. 공통 형식에 새 본문 종류나 과제가 필요하면 `common_schema.py`의 `SEGMENT_TYPES`, `ANNOTATION_FIELDS`와 검증 규칙을 고칩니다.
+4. 공통 형식에 새 본문 종류나 과제가 필요하면 `common_schema.py`와 `docs/common_schema.md`를 함께 고칩니다.
