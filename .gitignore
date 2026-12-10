@@ -232,3 +232,9 @@ __marimo__/
 
 # 합성 벤치마크 생성 결과는 저장소에 넣지 않고 공유 드라이브로 전달한다
 2_law_structurer/benchmark/output/
+
+# ysh-custom : 작업을 위한 폴더로서 저장소로 push 하지 않음. 
+_prepare
+
+# 공개 데이터셋 원본·변환 결과는 저장소에 넣지 않는다
+3_public_data/data/
